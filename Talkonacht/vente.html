@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventes - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Ventes</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="page5.html" class="btn btn-secondary btn-back">← Retour au tableau de bord</a>
+    <div class="grid">
+      <a href="prix-vente.html" class="grid-item">
+        <span class="icon">💲</span>Prix de vente
+      </a>
+      <a href="sous-page.html?module=vente&action=nouvelle" class="grid-item">
+        <span class="icon">➕</span>Nouvelle vente
+      </a>
+      <a href="sous-page.html?module=vente&action=liste" class="grid-item">
+        <span class="icon">📋</span>Liste des ventes
+      </a>
+      <a href="statistiques.html" class="grid-item">
+        <span class="icon">📈</span>Statistiques
+      </a>
+    </div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Module ventes. Gérez vos ventes et prix.');
+  </script>
+</body>
+</html>

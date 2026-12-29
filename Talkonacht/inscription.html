@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Inscription</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <form id="form-inscription">
+      <label>Nom complet</label>
+      <input type="text" name="nom" required placeholder="Votre nom complet">
+
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="email@exemple.com">
+
+      <label>Téléphone</label>
+      <input type="tel" name="telephone" required placeholder="06XXXXXXXX">
+
+      <label>Mot de passe</label>
+      <input type="password" name="password" required placeholder="••••••••">
+
+      <label>Région</label>
+      <select name="region" required>
+        <option value="" selected disabled>Choisir une région</option>
+        <option value="souss">Souss-Massa</option>
+        <option value="marrakech">Marrakech-Safi</option>
+        <option value="draa">Drâa-Tafilalet</option>
+        <option value="fes">Fès-Meknès</option>
+        <option value="rabat">Rabat-Salé-Kénitra</option>
+      </select>
+
+      <label>CNI (format : AB123456)</label>
+      <input type="text" name="cni" required
+             pattern="[A-Z]{2}[0-9]{6}"
+             title="Format : 2 lettres majuscules + 6 chiffres (ex: AB123456)"
+             placeholder="AB123456">
+
+      <label class="checkbox-cgv">
+        <input type="checkbox" name="cgv" required>
+        <span>J'accepte les conditions générales d'utilisation</span>
+      </label>
+
+      <button type="submit" class="btn btn-block">S'inscrire</button>
+    </form>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('');
+    initGlobalSpeaker('Formulaire d inscription. Remplissez tous les champs.');
+    document.getElementById('form-inscription').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      saveUser({
+        nom: fd.get('nom'),
+        email: fd.get('email'),
+        telephone: fd.get('telephone'),
+        region: fd.get('region'),
+        cni: fd.get('cni'),
+        connected: true
+      });
+      setPendingToast('Inscription réussie');
+      window.location.href = 'page5.html';
+    });
+  </script>
+</body>
+</html>

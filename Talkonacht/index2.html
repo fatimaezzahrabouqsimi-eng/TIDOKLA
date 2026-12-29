@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Tidokla - Démo finale</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet" />
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f5ede8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-mockup {
+            width: 390px;
+            max-width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            height: 840px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .status-bar {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .nav-bar {
+            background: #c0392b;
+            color: #fff;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-bar .brand {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+        .nav-bar .brand i {
+            margin-right: 6px;
+        }
+
+        .lang-selector {
+            display: flex;
+            gap: 6px;
+        }
+        .lang-selector button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .lang-selector button.active {
+            background: #fff;
+            color: #c0392b;
+        }
+        .lang-selector button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .app-screen {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 14px 20px;
+            background: #fcf6f2;
+            scroll-behavior: smooth;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- STYLES COMMUNS ---------- */
+        h1 {
+            font-size: 26px;
+            color: #2d1b14;
+            margin-bottom: 4px;
+        }
+        h2 {
+            font-size: 20px;
+            color: #3d2b24;
+            margin: 18px 0 10px;
+        }
+        .subtitle {
+            color: #7a5f52;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c0392b;
+            color: white;
+            padding: 15px 24px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(192, 57, 43, 0.25);
+        }
+        .btn:hover {
+            background: #a93226;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #c0392b;
+            color: #c0392b;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #c0392b;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.1s;
+            cursor: pointer;
+            border: 1px solid #f0e4dd;
+        }
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .flex-row {
+            display: flex;
+            align-items: center;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            background: #fceae7;
+            color: #c0392b;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 17px;
+            color: #2d1b14;
+            margin-bottom: 6px;
+        }
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 16px 18px;
+            border: 1px solid #e3d5cd;
+            border-radius: 14px;
+            font-size: 18px;
+            background: white;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: #c0392b;
+            box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+        }
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* Groupe CNI avec bouton Scan */
+        .cni-group {
+            display: flex;
+            gap: 10px;
+        }
+        .cni-group input {
+            flex: 1;
+        }
+        .btn-scan {
+            background: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 0 20px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-scan:hover {
+            background: #a93226;
+        }
+        .btn-scan:active {
+            transform: scale(0.95);
+        }
+        .btn-scan i {
+            font-size: 22px;
+        }
+
+        /* Toast */
+        .toast {
+            background: #2d1b14;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            display: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Module grid */
+        .module-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 12px 0 16px;
+        }
+        .module-item {
+            background: white;
+            border-radius: 16px;
+            padding: 18px 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0e4dd;
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+        .module-item:active {
+            background: #fcf0eb;
+            transform: scale(0.96);
+        }
+        .module-item i {
+            font-size: 30px;
+            color: #c0392b;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .module-item span {
+            font-weight: 700;
+            font-size: 16px;
+            color: #2d1b14;
+        }
+        .module-item .sub {
+            font-size: 13px;
+            color: #8a6f62;
+            font-weight: 400;
+        }
+
+        /* Activité */
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0e4dd;
+        }
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        .activity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c0392b;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .activity-dot.orange {
+            background: #e67e22;
+        }
+        .activity-dot.blue {
+            background: #2980b9;
+        }
+
+        /* KPI */
+        .kpi {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            color: white;
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+        .kpi .amount {
+            font-size: 34px;
+            font-weight: 700;
+        }
+        .kpi .label {
+            font-size: 15px;
+            opacity: 0.85;
+        }
+
+        /* Speaker */
+        .speaker-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #c0392b;
+            color: white;
+            padding: 14px;
+            border-radius: 50%;
+            width: 68px;
+            height: 68px;
+            font-size: 30px;
+            margin: 12px auto 0;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(192, 57, 43, 0.3);
+            transition: 0.2s;
+            border: none;
+        }
+        .speaker-icon:active {
+            transform: scale(0.9);
+        }
+        .speaker-icon.playing {
+            background: #e67e22;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(192, 57, 43, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); }
+        }
+
+        /* Sous-fonctions */
+        .sub-function-list {
+            margin-top: 10px;
+        }
+        .sub-function-item {
+            padding: 15px 18px;
+            background: white;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #f0e4dd;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .sub-function-item:active {
+            background: #fcf0eb;
+            transform: scale(0.98);
+        }
+        .sub-function-item i {
+            color: #c0392b;
+            width: 30px;
+            text-align: center;
+            font-size: 20px;
+        }
+        .sub-function-item span {
+            font-weight: 500;
+            color: #2d1b14;
+            font-size: 17px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #c0392b;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 0;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .back-btn i {
+            font-size: 20px;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin: 12px 0;
+            border: 1px solid #f0e4dd;
+        }
+        .detail-card h3 {
+            margin-top: 0;
+            color: #2d1b14;
+            font-size: 19px;
+        }
+
+        .calc-result {
+            background: #fceae7;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #c0392b;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .simple-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+        .simple-table th {
+            text-align: left;
+            padding: 10px 6px;
+            color: #7a5f52;
+            font-weight: 600;
+            border-bottom: 2px solid #f0e4dd;
+        }
+        .simple-table td {
+            padding: 12px 6px;
+            border-bottom: 1px solid #f0e4dd;
+        }
+
+        /* Page Ajout Produit : grand cadre photo */
+        .photo-placeholder {
+            width: 100%;
+            height: 180px;
+            border: 3px dashed #c0392b;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: #fcf6f2;
+            transition: background 0.2s;
+            margin-bottom: 18px;
+        }
+        .photo-placeholder:active {
+            background: #fceae7;
+        }
+        .photo-placeholder i {
+            font-size: 48px;
+            color: #c0392b;
+            margin-bottom: 6px;
+        }
+        .photo-placeholder span,
+        .photo-placeholder p {
+            font-size: 18px;
+            font-weight: 600;
+            color: #5a4035;
+        }
+        .photo-placeholder .sub-text {
+            font-size: 15px;
+            font-weight: 400;
+            color: #8a6f62;
+        }
+
+        /* Tifinagh */
+        .tifinagh {
+            font-family: 'Noto Sans Tifinagh', sans-serif;
+            font-size: 1.1em;
+        }
+        .lang-fr {
+            display: inline;
+        }
+        .lang-tif {
+            display: none;
+        }
+        body.tifinagh .lang-fr {
+            display: none;
+        }
+        body.tifinagh .lang-tif {
+            display: inline;
+        }
+
+        @media (max-width: 450px) {
+            .phone-mockup {
+                height: auto;
+                border-radius: 28px;
+                box-shadow: none;
+            }
+            .app-screen {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-mockup" id="appContainer">
+
+        <!-- Status bar -->
+        <div class="status-bar">
+            <span>📶 4G</span>
+            <span>Tidokla</span>
+            <span>🔋 98%</span>
+        </div>
+
+        <!-- Nav -->
+        <div class="nav-bar">
+            <div class="brand">
+                <i class="fas fa-leaf"></i>
+                <span class="lang-fr">Tidokla</span>
+                <span class="lang-tif">ⵜⵉⴷⵓⴽⵍⴰ</span>
+            </div>
+            <div class="lang-selector">
+                <button id="langFr" class="active" onclick="setLanguage('fr')">FR</button>
+                <button id="langTif" onclick="setLanguage('tif')">ⵜⵉⴼ</button>
+            </div>
+        </div>
+
+        <!-- App content -->
+        <div class="app-screen" id="appScreen">
+
+            <!-- ==================== ACCUEIL ==================== -->
+            <section class="page active" id="page-home">
+                <div style="text-align: center; padding: 20px 0 10px;">
+                    <i class="fas fa-leaf" style="font-size: 60px; color: #c0392b;"></i>
+                    <h1>
+                        <span class="lang-fr">Tidokla</span>
+                        <span class="lang-tif">ⵜⵉⴷⵓⴽⵍⴰ</span>
+                    </h1>
+                    <p class="subtitle">
+                        <span class="lang-fr">Gestion coopérative marocaine</span>
+                        <span class="lang-tif">ⴰⵙⴳⵎⵉ ⴰⵎⵙⵙⵓⴷⵙ ⴰⵎⵔⵔⵓⴽⵉ</span>
+                    </p>
+                </div>
+                <div style="margin: 16px 0;">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='140' viewBox='0 0 280 140'%3E%3Crect width='280' height='140' fill='%23fceae7'/%3E%3Ctext x='70' y='65' font-family='Arial' font-size='18' fill='%23c0392b'%3ECoopérative%3C/text%3E%3Ctext x='55' y='95' font-family='Arial' font-size='16' fill='%238a6f62'%3EMarocaine %E2%9D%A4%3C/text%3E%3C/svg%3E" alt="Illustration" style="width:100%; max-width:280px; display:block; margin:0 auto; border-radius: 16px;" />
+                </div>
+                <button class="btn" onclick="navigateTo('page-login')">
+                    <span class="lang-fr">Commencer</span>
+                    <span class="lang-tif">ⵙⵏⵓⴱⴳ</span>
+                </button>
+                <p style="text-align:center; margin-top:12px; font-size:14px; color:#8a6f62;">
+                    <span class="lang-fr">Gestion simplifiée pour coopératives</span>
+                    <span class="lang-tif">ⴰⵙⴳⵎⵉ ⵢⵓⵡⵙⵏ ⵉ ⵜⵉⴷⵓⴽⵍⴰ</span>
+                </p>
+                <!-- Speaker -->
+                <div style="text-align:center; margin-top:8px;">
+                    <button class="speaker-icon" onclick="speakPage('page-home')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CONNEXION (avec Scan) ==================== -->
+            <section class="page" id="page-login">
+                <h1>
+                    <span class="lang-fr">Connexion</span>
+                    <span class="lang-tif">ⴰⵙⴳⴰⵔⵎ</span>
+                </h1>
+                <p class="subtitle">
+                    <span class="lang-fr">Utilisez votre Carte Nationale</span>
+                    <span class="lang-tif">ⵙⵎⵔⵙ ⵜⴰⵏⴳⴰⵍⵜ ⵏ ⵓⵏⴰⵎⵓⵔ</span>
+                </p>
+
+                <!-- CNI avec bouton Scan -->
+                <div class="input-group">
+                    <label>
+                        <span class="lang-fr">Numéro CNI</span>
+                        <span class="lang-tif">ⵓⵟⵟⵓⵏ ⵏ ⵜⴰⵏⴳⴰⵍⵜ</span>
+                    </label>
+                    <div class="cni-group">
+                        <input type="text" placeholder="ex: AB123456" id="cniInput" />
+                        <button class="btn-scan" onclick="scanCNI()">
+                            <i class="fas fa-id-card"></i>
+                            <span class="lang-fr">Scan</span>
+                            <span class="lang-tif">ⴰⵙⴽⴰⵏ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>
+                        <span class="lang-fr">Région</span>
+                        <span class="lang-tif">ⵜⴰⵎⵏⴰⴹⵜ</span>
+                    </label>
+                    <select id="regionSelect">
+                        <option>Casablanca-Settat</option>
+                        <option>Rabat-Salé-Kénitra</option>
+                        <option>Marrakech-Safi</option>
+                        <option>Fès-Meknès</option>
+                        <option>Tanger-Tétouan</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>
+                        <span class="lang-fr">Téléphone</span>
+                        <span class="lang-tif">ⴰⵙⴰⵡⴰⵍ</span>
+                    </label>
+                    <input type="tel" placeholder="06 XX XX XX XX" id="phoneInput" />
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:20px;">
+                    <input type="checkbox" id="cgvCheck" checked />
+                    <label for="cgvCheck" style="font-size:15px; color:#5a4035; font-weight:500;">
+                        <span class="lang-fr">J'accepte les conditions générales</span>
+                        <span class="lang-tif">ⵄⴰⴷⵍⴰ ⴷ ⵉⵙⵓⴳⵎⴰⵏ</span>
+                    </label>
+                </div>
+                <button class="btn" onclick="handleLogin()">
+                    <span class="lang-fr">Créer mon espace</span>
+                    <span class="lang-tif">ⵙⵏⴼⵍ ⴰⴷⵖⴰⵔ ⵉⵏⵓ</span>
+                </button>
+                <button class="btn btn-outline" style="margin-top:10px;" onclick="navigateTo('page-home')">
+                    <span class="lang-fr">Retour</span>
+                    <span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span>
+                </button>
+                <!-- Speaker -->
+                <div style="text-align:center; margin-top:12px;">
+                    <button class="speaker-icon" onclick="speakPage('page-login')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== TABLEAU DE BORD ==================== -->
+            <section class="page" id="page-dashboard">
+                <div class="flex-between">
+                    <h1>
+                        <span class="lang-fr">Tableau de bord</span>
+                        <span class="lang-tif">ⴰⵙⵍⴽⵉⵏ</span>
+                    </h1>
+                    <span class="badge">
+                        <span class="lang-fr">Coopérative</span>
+                        <span class="lang-tif">ⵜⵉⴷⵓⴽⵍⴰ</span>
+                    </span>
+                </div>
+                <p class="subtitle">
+                    <span class="lang-fr">Bonjour, bienvenue 👋</span>
+                    <span class="lang-tif">ⴰⵣⵓⵍ ⴼⵍⵍⴰⵡⵏ 👋</span>
+                </p>
+                <div class="kpi">
+                    <div class="label">
+                        <span class="lang-fr">Chiffre d'affaires mensuel</span>
+                        <span class="lang-tif">ⴰⵙⴳⴳⵯⴰⵙ ⵏ ⵡⴰⵔⵔⴰⵙ ⴰⵢⵢⵓⵔ</span>
+                    </div>
+                    <div class="amount">45 280 MAD</div>
+                    <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:14px;">
+                        <span>📈 +12% vs mois dernier</span>
+                        <span>🕒 Mise à jour aujourd'hui</span>
+                    </div>
+                </div>
+                <h2>
+                    <span class="lang-fr">Modules</span>
+                    <span class="lang-tif">ⴰⵙⵍⴽⵉⵏⵏ</span>
+                </h2>
+                <div class="module-grid">
+                    <div class="module-item" onclick="navigateTo('page-achat')">
+                        <i class="fas fa-truck"></i>
+                        <span class="lang-fr">Logistique</span>
+                        <span class="lang-tif">ⴰⵙⵍⵡⴰⵢ</span>
+                        <div class="sub">
+                            <span class="lang-fr">Achat</span>
+                            <span class="lang-tif">ⴰⵙⵖⴷ</span>
+                        </div>
+                    </div>
+                    <div class="module-item" onclick="navigateTo('page-charge')">
+                        <i class="fas fa-coins"></i>
+                        <span class="lang-fr">Opérations</span>
+                        <span class="lang-tif">ⵜⵉⵡⵓⵔⵉⵡⵉⵏ</span>
+                        <div class="sub">
+                            <span class="lang-fr">Charge</span>
+                            <span class="lang-tif">ⴰⵣⵣⴰⴼ</span>
+                        </div>
+                    </div>
+                    <div class="module-item" onclick="navigateTo('page-production')">
+                        <i class="fas fa-industry"></i>
+                        <span class="lang-fr">Transformation</span>
+                        <span class="lang-tif">ⴰⵙⴱⴷⴷⵉ</span>
+                        <div class="sub">
+                            <span class="lang-fr">Production</span>
+                            <span class="lang-tif">ⴰⵙⴳⵎⵉ</span>
+                        </div>
+                    </div>
+                    <div class="module-item" onclick="navigateTo('page-vente')">
+                        <i class="fas fa-store"></i>
+                        <span class="lang-fr">Commercial</span>
+                        <span class="lang-tif">ⴰⵙⵓⵇ</span>
+                        <div class="sub">
+                            <span class="lang-fr">Vente</span>
+                            <span class="lang-tif">ⴰⵙⵖⴷ</span>
+                        </div>
+                    </div>
+                </div>
+                <h2>
+                    <span class="lang-fr">Activité récente</span>
+                    <span class="lang-tif">ⵜⵉⵡⵓⵔⵉⵡⵉⵏ ⵜⵉⵇⵇⴱⵏⵉⵏ</span>
+                </h2>
+                <div class="card" style="cursor:default;">
+                    <div class="activity-item">
+                        <div class="activity-dot"></div>
+                        <div><strong>Commande #1023</strong> reçue <span style="color:#7a5f52; font-size:14px;">il y a 2h</span></div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-dot orange"></div>
+                        <div><strong>Charge électricité</strong> saisie <span style="color:#7a5f52; font-size:14px;">aujourd'hui</span></div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-dot blue"></div>
+                        <div><strong>Production huile</strong> 120L <span style="color:#7a5f52; font-size:14px;">hier</span></div>
+                    </div>
+                </div>
+                <button class="btn btn-outline" onclick="navigateTo('page-stock')" style="margin-top:8px;">
+                    <i class="fas fa-warehouse"></i>
+                    <span class="lang-fr">Gestion de stock</span>
+                    <span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵓⵙⵍⵡⴰⵢ</span>
+                </button>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-dashboard')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== ACHAT ==================== -->
+            <section class="page" id="page-achat">
+                <button class="back-btn" onclick="navigateTo('page-dashboard')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><i class="fas fa-truck" style="color:#c0392b;"></i> <span class="lang-fr">Achat</span><span class="lang-tif">ⴰⵙⵖⴷ</span></h1>
+                <p class="subtitle"><span class="lang-fr">Gestion des approvisionnements</span><span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵉⵙⵖⴷⴰⵏ</span></p>
+                <div class="sub-function-list">
+                    <div class="sub-function-item" onclick="navigateTo('page-commandes')"><i class="fas fa-clipboard-list"></i><span class="lang-fr">Gestion des commandes</span><span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵉⵙⵓⵖⵍⴰ</span></div>
+                    <div class="sub-function-item" onclick="navigateTo('page-fournisseurs')"><i class="fas fa-handshake"></i><span class="lang-fr">Suivi fournisseurs</span><span class="lang-tif">ⴰⵙⵎⵓⵜⵜⵉ ⵏ ⵉⵎⵙⵖⴷⴰⵏ</span></div>
+                    <div class="sub-function-item" onclick="navigateTo('page-reception')"><i class="fas fa-boxes"></i><span class="lang-fr">Réception stock</span><span class="lang-tif">ⴰⵙⵙⵓⴳⵍ ⵏ ⵓⵙⵍⵡⴰⵢ</span></div>
+                    <div class="sub-function-item" onclick="navigateTo('page-analyse-couts')"><i class="fas fa-chart-pie"></i><span class="lang-fr">Analyse des coûts</span><span class="lang-tif">ⴰⵙⴳⵣⵣⵍ ⵏ ⵉⵣⵣⴰⴼⵏ</span></div>
+                </div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-achat')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Commandes -->
+            <section class="page" id="page-commandes">
+                <button class="back-btn" onclick="navigateTo('page-achat')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><span class="lang-fr">Gestion des commandes</span><span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵉⵙⵓⵖⵍⴰ</span></h1>
+                <div class="detail-card"><table class="simple-table"><thead><tr><th>#</th><th><span class="lang-fr">Produit</span><span class="lang-tif">ⴰⵙⵖⴷ</span></th><th><span class="lang-fr">Qté</span><span class="lang-tif">ⴰⵟⵟⵓⵏ</span></th><th><span class="lang-fr">Statut</span><span class="lang-tif">ⴰⴷⴷⵓⵔ</span></th></tr></thead><tbody><tr><td>1023</td><td>Huile d'olive</td><td>200 L</td><td><span class="badge">Reçue</span></td></tr><tr><td>1024</td><td>Argan</td><td>50 kg</td><td><span class="badge" style="background:#f1c40f;color:#333;">En cours</span></td></tr><tr><td>1025</td><td>Savon noir</td><td>100 kg</td><td><span class="badge" style="background:#e67e22;color:#fff;">En attente</span></td></tr></tbody></table></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-commandes')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+            <!-- Fournisseurs -->
+            <section class="page" id="page-fournisseurs">
+                <button class="back-btn" onclick="navigateTo('page-achat')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><span class="lang-fr">Suivi fournisseurs</span><span class="lang-tif">ⴰⵙⵎⵓⵜⵜⵉ ⵏ ⵉⵎⵙⵖⴷⴰⵏ</span></h1>
+                <div class="detail-card"><table class="simple-table"><thead><tr><th><span class="lang-fr">Nom</span><span class="lang-tif">ⵉⵙⵎ</span></th><th><span class="lang-fr">Contact</span><span class="lang-tif">ⴰⵙⴰⵡⴰⵍ</span></th><th><span class="lang-fr">Délai (j)</span><span class="lang-tif">ⴰⵙⵙ</span></th></tr></thead><tbody><tr><td>Coop. Olive</td><td>0612345678</td><td>5</td></tr><tr><td>Argan Bio</td><td>0623456789</td><td>7</td></tr><tr><td>Savonnerie Tiznit</td><td>0634567890</td><td>3</td></tr></tbody></table></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-fournisseurs')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+            <!-- Réception -->
+            <section class="page" id="page-reception">
+                <button class="back-btn" onclick="navigateTo('page-achat')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><span class="lang-fr">Réception stock</span><span class="lang-tif">ⴰⵙⵙⵓⴳⵍ ⵏ ⵓⵙⵍⵡⴰⵢ</span></h1>
+                <div class="detail-card"><p><span class="lang-fr">3 articles en attente de réception.</span><span class="lang-tif">ⵙⴰⵜ ⵏ ⵜⵇⵇⴱⴰⵏ ⵙⵙⵓⴳⵍⵏⵜ.</span></p><ul style="margin-top:10px; list-style:none; padding:0;"><li style="padding:8px 0; border-bottom:1px solid #f0e4dd;">✅ Huile d'olive - 200 L</li><li style="padding:8px 0; border-bottom:1px solid #f0e4dd;">⏳ Argan - 50 kg (en cours)</li><li style="padding:8px 0;">❌ Savon noir - 100 kg (retard)</li></ul></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-reception')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+            <!-- Analyse coûts -->
+            <section class="page" id="page-analyse-couts">
+                <button class="back-btn" onclick="navigateTo('page-achat')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><span class="lang-fr">Analyse des coûts</span><span class="lang-tif">ⴰⵙⴳⵣⵣⵍ ⵏ ⵉⵣⵣⴰⴼⵏ</span></h1>
+                <div class="detail-card"><p><span class="lang-fr">Coût moyen des achats : 4 320 MAD</span><span class="lang-tif">ⴰⵣⵣⴰⴼ ⴰⵎⵙⵙⵓⴷⵙ : 4 320 MAD</span></p><div style="display:flex; gap:20px; margin-top:12px;"><div><span class="badge">⬆️ +8%</span> <span class="lang-fr">vs mois dernier</span><span class="lang-tif">ⵊⵊⵓⵎ ⵏ ⴰⵢⵢⵓⵔ</span></div><div><span class="badge" style="background:#e67e22;color:#fff;">📊 12 fournisseurs</span></div></div></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-analyse-couts')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== CHARGES ==================== -->
+            <section class="page" id="page-charge">
+                <button class="back-btn" onclick="navigateTo('page-dashboard')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><i class="fas fa-coins" style="color:#c0392b;"></i> <span class="lang-fr">Charges</span><span class="lang-tif">ⵉⵣⵣⴰⴼⵏ</span></h1>
+                <p class="subtitle"><span class="lang-fr">Fixez et variables</span><span class="lang-tif">ⵉⵣⵣⴰⴼⵏ ⵉⴼⵙⵙⴰⵏ ⴷ ⵉⵎⵙⵙⵓⴷⵙⵏ</span></p>
+                <div class="detail-card"><h3><span class="lang-fr">✏️ Ajouter une charge fixe</span><span class="lang-tif">ⵔⵏⵓ ⴰⵣⵣⴰⴼ ⵉⴼⵙ</span></h3><div class="input-group"><label><span class="lang-fr">Libellé</span><span class="lang-tif">ⴰⵙⴽⵉⵍ</span></label><input type="text" placeholder="Ex: Loyer" value="Loyer" /></div><div class="input-group"><label><span class="lang-fr">Montant (MAD)</span><span class="lang-tif">ⴰⵣⵣⴰⴼ (MAD)</span></label><input type="number" placeholder="0" value="3500" /></div><button class="btn" onclick="showToast('✅ Charge fixe enregistrée')"><span class="lang-fr">Enregistrer</span><span class="lang-tif">ⴰⵔⴷⵓⵔ</span></button></div>
+                <div class="detail-card"><h3><span class="lang-fr">⚡ Charge variable</span><span class="lang-tif">ⴰⵣⵣⴰⴼ ⴰⵎⵙⵙⵓⴷⵙ</span></h3><div class="input-group"><label><span class="lang-fr">Libellé</span><span class="lang-tif">ⴰⵙⴽⵉⵍ</span></label><input type="text" placeholder="Ex: Électricité" value="Électricité" /></div><div class="input-group"><label><span class="lang-fr">Montant (MAD)</span><span class="lang-tif">ⴰⵣⵣⴰⴼ (MAD)</span></label><input type="number" placeholder="0" value="820" /></div><button class="btn" onclick="showToast('✅ Charge variable enregistrée')"><span class="lang-fr">Enregistrer</span><span class="lang-tif">ⴰⵔⴷⵓⵔ</span></button></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-charge')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== PRODUCTION ==================== -->
+            <section class="page" id="page-production">
+                <button class="back-btn" onclick="navigateTo('page-dashboard')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><i class="fas fa-industry" style="color:#c0392b;"></i> <span class="lang-fr">Production</span><span class="lang-tif">ⴰⵙⴳⵎⵉ</span></h1>
+                <p class="subtitle"><span class="lang-fr">Production du mois & calculateur</span><span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵓⵢⵢⵓⵔ ⴷ ⴰⵎⵙⵓⵖⵍ</span></p>
+                <div class="detail-card"><h3><span class="lang-fr">📦 Production du mois</span><span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵓⵢⵢⵓⵔ</span></h3><div class="input-group"><label><span class="lang-fr">Produit</span><span class="lang-tif">ⴰⵙⵖⴷ</span></label><input type="text" value="Huile d'olive" /></div><div class="input-group"><label><span class="lang-fr">Quantité (L)</span><span class="lang-tif">ⴰⵟⵟⵓⵏ (L)</span></label><input type="number" id="prodQty" value="120" oninput="calcProduction()" /></div><div class="input-group"><label><span class="lang-fr">Prix de revient unitaire (MAD)</span><span class="lang-tif">ⴰⵣⵣⴰⴼ ⵏ ⵓⵙⵖⴷ (MAD)</span></label><input type="number" id="prodCost" value="45" oninput="calcProduction()" /></div><div class="calc-result" id="prodTotal">Total : 5 400 MAD</div></div>
+                <div class="detail-card"><h3><span class="lang-fr">🧮 Calculateur prix de vente</span><span class="lang-tif">ⴰⵎⵙⵓⵖⵍ ⵏ ⵓⵣⵣⴰⴼ ⵏ ⵜⵙⵖⴷ</span></h3><div class="input-group"><label><span class="lang-fr">Coût de production (MAD)</span><span class="lang-tif">ⴰⵣⵣⴰⴼ ⵏ ⵓⵙⴳⵎⵉ (MAD)</span></label><input type="number" id="sellCost" value="5400" oninput="calcSellPrice()" /></div><div class="input-group"><label><span class="lang-fr">Charges (%)</span><span class="lang-tif">ⵉⵣⵣⴰⴼⵏ (%)</span></label><input type="number" id="sellCharges" value="20" oninput="calcSellPrice()" /></div><div class="input-group"><label><span class="lang-fr">Marge bénéficiaire (%)</span><span class="lang-tif">ⴰⵣⵣⴰⴼ ⵏ ⵓⵔⵔⵉ (%)</span></label><input type="number" id="sellMargin" value="25" oninput="calcSellPrice()" /></div><div class="calc-result" id="sellResult">Prix de vente conseillé : 8 100 MAD</div></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-production')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== VENTE ==================== -->
+            <section class="page" id="page-vente">
+                <button class="back-btn" onclick="navigateTo('page-dashboard')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><i class="fas fa-store" style="color:#c0392b;"></i> <span class="lang-fr">Vente</span><span class="lang-tif">ⴰⵙⵖⴷ</span></h1>
+                <p class="subtitle"><span class="lang-fr">Gestion commerciale</span><span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵓⵙⵓⵇ</span></p>
+                <div class="sub-function-list">
+                    <div class="sub-function-item" onclick="navigateTo('page-suivi-ventes')"><i class="fas fa-chart-line"></i><span class="lang-fr">Suivi des ventes</span><span class="lang-tif">ⴰⵙⵎⵓⵜⵜⵉ ⵏ ⵜⵙⵖⴷⵉⵏ</span></div>
+                    <div class="sub-function-item" onclick="navigateTo('page-clients')"><i class="fas fa-user-friends"></i><span class="lang-fr">Gestion clients</span><span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵉⵎⵣⴷⴰⵖ</span></div>
+                    <div class="sub-function-item" onclick="navigateTo('page-performance')"><i class="fas fa-chart-bar"></i><span class="lang-fr">Analyse performance</span><span class="lang-tif">ⴰⵙⴳⵣⵣⵍ ⵏ ⵜⵡⵓⵔⵉ</span></div>
+                    <div class="sub-function-item" onclick="navigateTo('page-previsions')"><i class="fas fa-clock"></i><span class="lang-fr">Prévisions</span><span class="lang-tif">ⴰⵙⴳⵏⵙⵓ</span></div>
+                </div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-vente')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Sous-pages Vente -->
+            <section class="page" id="page-suivi-ventes">
+                <button class="back-btn" onclick="navigateTo('page-vente')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><span class="lang-fr">Suivi des ventes</span><span class="lang-tif">ⴰⵙⵎⵓⵜⵜⵉ ⵏ ⵜⵙⵖⴷⵉⵏ</span></h1>
+                <div class="detail-card"><div class="kpi" style="background:#e67e22;"><div class="label"><span class="lang-fr">Ventes ce mois</span><span class="lang-tif">ⵜⵙⵖⴷⵉⵏ ⴰⵢⵢⵓⵔ</span></div><div class="amount">28 000 MAD</div></div><table class="simple-table"><thead><tr><th><span class="lang-fr">Produit</span><span class="lang-tif">ⴰⵙⵖⴷ</span></th><th><span class="lang-fr">Qté</span><span class="lang-tif">ⴰⵟⵟⵓⵏ</span></th><th><span class="lang-fr">CA (MAD)</span></th></tr></thead><tbody><tr><td>Huile d'olive</td><td>80 L</td><td>6 400</td></tr><tr><td>Argan</td><td>30 kg</td><td>9 000</td></tr><tr><td>Savon noir</td><td>60 kg</td><td>2 700</td></tr></tbody></table></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-suivi-ventes')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+            <section class="page" id="page-clients">
+                <button class="back-btn" onclick="navigateTo('page-vente')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><span class="lang-fr">Gestion clients</span><span class="lang-tif">ⴰⵙⴳⵎⵉ ⵏ ⵉⵎⵣⴷⴰⵖ</span></h1>
+                <div class="detail-card"><p><span class="lang-fr">45 clients actifs</span><span class="lang-tif">45 ⵏ ⵉⵎⵣⴷⴰⵖ ⵉⵎⴰⵢⵏⵓⵜⵏ</span></p><ul style="list-style:none; padding:0;"><li style="padding:8px 0; border-bottom:1px solid #f0e4dd;">🏢 Coopérative Ait Bougmez</li><li style="padding:8px 0; border-bottom:1px solid #f0e4dd;">🏢 Société Maroc Bio</li><li style="padding:8px 0;">🏢 Artisanat Tiznit</li></ul></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-clients')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+            <section class="page" id="page-performance">
+                <button class="back-btn" onclick="navigateTo('page-vente')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><span class="lang-fr">Analyse performance</span><span class="lang-tif">ⴰⵙⴳⵣⵣⵍ ⵏ ⵜⵡⵓⵔⵉ</span></h1>
+                <div class="detail-card"><p><span class="lang-fr">CA en hausse de 15% ce trimestre</span><span class="lang-tif">ⴰⵙⴳⴳⵯⴰⵙ ⵢⵓⵔⵉ ⵙ 15% ⴷⴰⵔ ⵓⵙⴳⴳⵯⴰⵙ</span></p><div style="display:flex; gap:12px; margin-top:10px;"><span class="badge" style="background:#27ae60;">📈 +12% vs mois dernier</span><span class="badge" style="background:#2980b9;">🎯 Objectif atteint</span></div></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-performance')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+            <section class="page" id="page-previsions">
+                <button class="back-btn" onclick="navigateTo('page-vente')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><span class="lang-fr">Prévisions</span><span class="lang-tif">ⴰⵙⴳⵏⵙⵓ</span></h1>
+                <div class="detail-card"><p><span class="lang-fr">Tendance positive pour les 3 prochains mois</span><span class="lang-tif">ⴰⵙⴳⴳⵯⴰⵙ ⵢⵓⵔⵉ ⵊⵊⵓⵎ ⵏ ⴰⵢⵢⵓⵔⵏ</span></p><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><span class="badge" style="background:#e67e22;">📊 Mois 1 : +8%</span><span class="badge" style="background:#e67e22;">📊 Mois 2 : +12%</span><span class="badge" style="background:#e67e22;">📊 Mois 3 : +15%</span></div></div>
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-previsions')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== GESTION STOCK ==================== -->
+            <section class="page" id="page-stock">
+                <button class="back-btn" onclick="navigateTo('page-dashboard')"><i class="fas fa-arrow-left"></i> <span class="lang-fr">Retour</span><span class="lang-tif">ⴰⵔ ⴷⴰⴷ</span></button>
+                <h1><i class="fas fa-warehouse" style="color:#c0392b;"></i> <span class="lang-fr">Stockage</span><span class="lang-tif">ⴰⵙⵍⵡⴰⵢ</span></h1>
+                <p class="subtitle"><span class="lang-fr">État des produits</span><span class="lang-tif">ⵜⵉⴳⴳⵉ ⵏ ⵉⵙⵖⴷⴰⵏ</span></p>
+
+                <div style="display:flex; gap:8px; margin-bottom:16px;">
+                    <button class="btn" style="flex:1;" onclick="navigateTo('page-ajouter-produit')">
+                        <i class="fas fa-plus"></i> <span class="lang-fr">Ajouter</span><span class="lang-tif">ⵔⵏⵓ</span>
+                    </button>
+                    <button class="btn btn-outline" style="flex:1;" onclick="showToast('🔄 Mise à jour des stocks')">
+                        <i class="fas fa-sync"></i> <span class="lang-fr">Rafraîchir</span><span class="lang-tif">ⵙⵏⴼⵍ</span>
+                    </button>
+                </div>
+
+                <div class="card" style="cursor:default;">
+                    <div class="flex-row" style="justify-content:space-between;">
+                        <div><i class="fas fa-olive" style="color:#c0392b; width:30px;"></i> Huile d'olive</div>
+                        <span class="badge">120 L</span>
+                    </div>
+                    <div style="font-size:14px; color:#7a5f52;">Prix: 80 MAD/L</div>
+                </div>
+                <div class="card" style="cursor:default;">
+                    <div class="flex-row" style="justify-content:space-between;">
+                        <div><i class="fas fa-bread-slice" style="color:#d4a373; width:30px;"></i> Pain artisanal</div>
+                        <span class="badge">45 unités</span>
+                    </div>
+                    <div style="font-size:14px; color:#7a5f52;">Prix: 12 MAD/unité</div>
+                </div>
+                <div class="card" style="cursor:default;">
+                    <div class="flex-row" style="justify-content:space-between;">
+                        <div><i class="fas fa-soap" style="color:#b5838d; width:30px;"></i> Savon noir</div>
+                        <span class="badge">80 kg</span>
+                    </div>
+                    <div style="font-size:14px; color:#7a5f52;">Prix: 45 MAD/kg</div>
+                </div>
+
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-stock')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== PAGE AJOUTER PRODUIT ==================== -->
+            <section class="page" id="page-ajouter-produit">
+                <button class="back-btn" onclick="navigateTo('page-stock')">
+                    <i class="fas fa-arrow-left"></i>
+                    <span class="lang-fr">Retour au stock</span>
+                    <span class="lang-tif">ⴰⵔ ⴷⴰⴷ ⵖⵓⵔ ⵓⵙⵍⵡⴰⵢ</span>
+                </button>
+
+                <h1>
+                    <i class="fas fa-plus-circle" style="color:#c0392b;"></i>
+                    <span class="lang-fr">Ajouter un produit</span>
+                    <span class="lang-tif">ⵔⵏⵓ ⴰⵙⵖⴷ</span>
+                </h1>
+                <p class="subtitle">
+                    <span class="lang-fr">Remplissez tous les champs pour enregistrer un nouveau produit.</span>
+                    <span class="lang-tif">ⵎⵍⵍ ⴰⴽⴽⵯ ⵉⵙⵏⵉⴼⴰⵍⵏ ⵉ ⵔⵏⵓ ⴰⵙⵖⴷ ⴰⵎⴰⵢⵏⵓ.</span>
+                </p>
+
+                <!-- Photo -->
+                <div class="photo-placeholder" onclick="showToast('📸 Photo sélectionnée (simulation)')">
+                    <i class="fas fa-camera"></i>
+                    <span class="lang-fr">Ajouter une photo</span>
+                    <span class="lang-tif">ⵔⵏⵓ ⵜⴰⵡⵍⴰⴼⵜ</span>
+                    <p class="sub-text">
+                        <span class="lang-fr">Cliquez pour importer une image</span>
+                        <span class="lang-tif">ⵙⵏⵓⴱⴳ ⵉ ⵜⵉⵔⵏⵉ ⵏ ⵜⵡⵍⴰⴼⵜ</span>
+                    </p>
+                </div>
+
+                <!-- Grands champs -->
+                <div class="input-group">
+                    <label><span class="lang-fr">Nom du produit</span><span class="lang-tif">ⵉⵙⵎ ⵏ ⵓⵙⵖⴷ</span></label>
+                    <input type="text" placeholder="Ex: Huile d'Argan" id="prodName" />
+                </div>
+                <div class="input-group">
+                    <label><span class="lang-fr">Catégorie</span><span class="lang-tif">ⵜⴰⵙⵏⵉⵡⵜ</span></label>
+                    <input type="text" placeholder="Ex: Cosmétique, Alimentaire" id="prodCategory" />
+                </div>
+                <div class="input-group">
+                    <label><span class="lang-fr">Quantité</span><span class="lang-tif">ⴰⵟⵟⵓⵏ</span></label>
+                    <input type="number" placeholder="0" id="prodQtyAdd" />
+                </div>
+                <div class="input-group">
+                    <label><span class="lang-fr">Prix unitaire (MAD)</span><span class="lang-tif">ⴰⵣⵣⴰⴼ ⵏ ⵜⵙⵖⴷ (MAD)</span></label>
+                    <input type="number" placeholder="0.00" id="prodPrice" />
+                </div>
+                <div class="input-group">
+                    <label><span class="lang-fr">Description</span><span class="lang-tif">ⴰⵙⴳⵣⵣⵍ</span></label>
+                    <textarea placeholder="Description du produit..." id="prodDesc"></textarea>
+                </div>
+
+                <button class="btn" onclick="saveProduct()" style="margin-top:4px;">
+                    <i class="fas fa-save"></i>
+                    <span class="lang-fr">Enregistrer le produit</span>
+                    <span class="lang-tif">ⴰⵔⴷⵓⵔ ⵏ ⵓⵙⵖⴷ</span>
+                </button>
+
+                <div style="text-align:center;">
+                    <button class="speaker-icon" onclick="speakPage('page-ajouter-produit')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </section>
+
+        </div> <!-- fin app-screen -->
+
+        <!-- Toast -->
+        <div id="toast" class="toast"></div>
+    </div> <!-- fin phone-mockup -->
+
+    <script>
+        // ========== NAVIGATION ==========
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                document.getElementById('appScreen').scrollTop = 0;
+            }
+        }
+
+        // ========== SCAN CNI ==========
+        function scanCNI() {
+            showToast('📸 Scan de la CNI en cours... ⴰⵙⴽⴰⵏ ⵏ ⵜⴰⵏⴳⴰⵍⵜ...');
+            // Simule la lecture et remplit le champ après 1.5s
+            setTimeout(() => {
+                document.getElementById('cniInput').value = 'AB123456';
+                showToast('✅ CNI scannée : AB123456');
+            }, 1500);
+        }
+
+        // ========== CONNEXION ==========
+        function handleLogin() {
+            const cni = document.getElementById('cniInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            if (!cni || !phone) {
+                showToast('⚠️ Veuillez remplir tous les champs');
+                return;
+            }
+            showToast('✅ Connexion réussie ! Bienvenue dans Tidokla');
+            setTimeout(() => navigateTo('page-dashboard'), 800);
+        }
+
+        // ========== CALCULS PRODUCTION ==========
+        function calcProduction() {
+            const qty = parseFloat(document.getElementById('prodQty').value) || 0;
+            const cost = parseFloat(document.getElementById('prodCost').value) || 0;
+            const total = qty * cost;
+            document.getElementById('prodTotal').textContent = 'Total : ' + total.toLocaleString() + ' MAD';
+        }
+
+        function calcSellPrice() {
+            const cost = parseFloat(document.getElementById('sellCost').value) || 0;
+            const chargesPct = parseFloat(document.getElementById('sellCharges').value) || 0;
+            const marginPct = parseFloat(document.getElementById('sellMargin').value) || 0;
+            const withCharges = cost * (1 + chargesPct / 100);
+            const finalPrice = withCharges * (1 + marginPct / 100);
+            document.getElementById('sellResult').textContent = 'Prix de vente conseillé : ' + Math.round(finalPrice)
+            .toLocaleString() + ' MAD';
+        }
+
+        // ========== SAUVEGARDE PRODUIT ==========
+        function saveProduct() {
+            const name = document.getElementById('prodName').value.trim();
+            const qty = document.getElementById('prodQtyAdd').value.trim();
+            const price = document.getElementById('prodPrice').value.trim();
+
+            if (!name || !qty || !price) {
+                showToast('⚠️ Veuillez remplir au moins le nom, la quantité et le prix.');
+                return;
+            }
+
+            showToast('✅ Produit "' + name + '" enregistré avec succès !');
+            setTimeout(() => navigateTo('page-stock'), 1200);
+        }
+
+        // ========== SYNTHÈSE VOCALE (Tachelhit) ==========
+        let currentSpeech = null;
+
+        function speakPage(pageId) {
+            const page = document.getElementById(pageId);
+            if (!page) return;
+
+            // Récupère tous les textes visibles
+            const textElements = page.querySelectorAll(
+                'h1, h2, p, .subtitle, .card, .detail-card, .module-item span, .sub-function-item span, .kpi .amount, .kpi .label, .calc-result, .simple-table td, .simple-table th, li, label, .photo-placeholder span, .photo-placeholder p, .input-group input, .input-group textarea, .badge'
+                );
+            let fullText = '';
+            textElements.forEach(el => {
+                let txt = '';
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    txt = el.placeholder || el.value || '';
+                } else {
+                    txt = el.textContent.trim();
+                }
+                if (txt) fullText += txt + '. ';
+            });
+
+            if (!fullText) {
+                showToast('🔊 Aucun texte à lire sur cette page.');
+                return;
+            }
+
+            if (!window.speechSynthesis) {
+                showToast('⚠️ La synthèse vocale n\'est pas supportée.');
+                return;
+            }
+
+            // Annule la lecture en cours
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(fullText);
+            // Langue Tachelhit
+            utterance.lang = 'shi';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+
+            // Cherche une voix pour 'shi' ou une voix féminine en français par défaut
+            const voices = window.speechSynthesis.getVoices();
+            let preferred = voices.find(v => v.lang.startsWith('shi'));
+            if (!preferred) preferred = voices.find(v => v.lang.startsWith('fr') && v.name.includes('Female'));
+            if (preferred) utterance.voice = preferred;
+
+            // Indicateur visuel sur le bouton
+            const speakerBtn = page.querySelector('.speaker-icon');
+            if (speakerBtn) speakerBtn.classList.add('playing');
+
+            utterance.onstart = () => {
+                showToast('🔊 Lecture en Tachelhit... ⵜⴰⵙⵓⵜ ⵙ ⵜⴰⵛⵍⵃⵉⵜ');
+            };
+
+            utterance.onend = () => {
+                if (speakerBtn) speakerBtn.classList.remove('playing');
+                showToast('✅ Lecture terminée');
+            };
+
+            utterance.onerror = (e) => {
+                if (speakerBtn) speakerBtn.classList.remove('playing');
+                showToast('❌ Erreur de synthèse vocale');
+                console.warn('Speech error:', e);
+            };
+
+            window.speechSynthesis.speak(utterance);
+            currentSpeech = utterance;
+        }
+
+        // Précharger les voix
+        if (window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // ========== TOAST ==========
+        let toastTimeout;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ========== CHANGEMENT DE LANGUE ==========
+        function setLanguage(lang) {
+            const body = document.body;
+            const btnFr = document.getElementById('langFr');
+            const btnTif = document.getElementById('langTif');
+
+            if (lang === 'fr') {
+                body.classList.remove('tifinagh');
+                btnFr.classList.add('active');
+                btnTif.classList.remove('active');
+            } else {
+                body.classList.add('tifinagh');
+                btnTif.classList.add('active');
+                btnFr.classList.remove('active');
+            }
+            showToast(lang === 'fr' ? '🔤 Langue française' : '🔤 ⵜⵉⴼⵉⵏⴰⵖ');
+        }
+
+        // ========== INIT ==========
+        window.onload = function() {
+            calcProduction();
+            calcSellPrice();
+            navigateTo('page-home');
+            // Force le chargement des voix
+            if (window.speechSynthesis) {
+                setTimeout(() => window.speechSynthesis.getVoices(), 300);
+            }
+        };
+    </script>
+
+</body>
+</html>

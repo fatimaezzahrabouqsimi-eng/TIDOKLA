@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charges - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Charges</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="page5.html" class="btn btn-secondary btn-back">← Retour au tableau de bord</a>
+    <div class="grid">
+      <a href="charges-fixes.html" class="grid-item">
+        <span class="icon">🏠</span>Charges fixes
+      </a>
+      <a href="charges-variables.html" class="grid-item">
+        <span class="icon">📊</span>Charges variables
+      </a>
+      <a href="sous-page.html?module=charge&action=total" class="grid-item">
+        <span class="icon">💰</span>Total charges
+      </a>
+      <a href="statistiques.html" class="grid-item">
+        <span class="icon">📈</span>Statistiques
+      </a>
+    </div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Module charges. Gérez vos charges fixes et variables.');
+  </script>
+</body>
+</html>

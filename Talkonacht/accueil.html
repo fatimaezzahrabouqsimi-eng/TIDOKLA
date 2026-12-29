@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tidokla - Accueil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Tidokla</h1>
+      <button id="btn-speak-global" class="btn-speak" title="Écouter">🔊</button>
+    </header>
+    <div class="hero">
+      <h1>🏭 Tidokla</h1>
+      <p>Application de gestion coopérative</p>
+      <a href="connexion.html" class="btn btn-block">Se connecter</a>
+      <a href="inscription.html" class="btn btn-secondary btn-block">S'inscrire</a>
+      <a href="langue.html" class="btn btn-secondary btn-block">Choisir la langue</a>
+    </div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('accueil.html');
+    initGlobalSpeaker('Bienvenue sur Tidokla, application de gestion coopérative.');
+  </script>
+</body>
+</html>

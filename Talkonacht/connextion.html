@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Connexion</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <form id="form-connexion">
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="email@exemple.com">
+      <label>Mot de passe</label>
+      <input type="password" name="password" required placeholder="••••••••">
+      <button type="submit" class="btn btn-block">Se connecter</button>
+    </form>
+    <p style="text-align:center;margin-top:16px;">
+      Pas de compte ? <a href="inscription.html">S'inscrire</a>
+    </p>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('');
+    initGlobalSpeaker('Page de connexion. Entrez votre email et mot de passe.');
+    document.getElementById('form-connexion').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      saveUser({ email: fd.get('email'), connected: true });
+      setPendingToast('Connexion réussie');
+      window.location.href = 'page5.html';
+    });
+  </script>
+</body>
+</html>

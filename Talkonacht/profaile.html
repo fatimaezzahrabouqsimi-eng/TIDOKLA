@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Mon profil</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+
+    <div class="card" style="text-align:center">
+      <div class="profile-avatar" id="avatar">👤</div>
+      <h2 id="nom-user">Utilisateur</h2>
+      <p id="email-user" style="color:#666">-</p>
+      <p id="region-user" style="color:#666">-</p>
+    </div>
+
+    <a href="langue.html" class="btn btn-secondary btn-block">🌐 Changer la langue</a>
+    <a href="gestionStockage.html" class="btn btn-secondary btn-block">📦 Gestion du stock</a>
+    <a href="statistiques.html" class="btn btn-secondary btn-block">📊 Statistiques</a>
+    <button id="btn-logout" class="btn btn-block" style="background:#dc3545;margin-top:16px">
+      Se déconnecter
+    </button>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('profaile.html');
+    initGlobalSpeaker('Page profil. Consultez vos informations.');
+
+    const user = getUser();
+    if (user) {
+      document.getElementById('nom-user').textContent = user.nom || 'Utilisateur';
+      document.getElementById('email-user').textContent = user.email || '-';
+      document.getElementById('region-user').textContent = user.region
+        ? `Région : ${user.region}` : '';
+      if (user.nom) {
+        document.getElementById('avatar').textContent = user.nom.charAt(0).toUpperCase();
+      }
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', logout);
+  </script>
+</body>
+</html>

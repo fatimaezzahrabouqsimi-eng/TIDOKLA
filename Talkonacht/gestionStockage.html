@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion du stock - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Gestion du stock</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <input type="search" id="search-produits" class="search-box" placeholder="🔍 Rechercher un produit...">
+    <div id="liste-produits"></div>
+    <a href="ajouter-produit.html" class="btn btn-block">+ Ajouter un produit</a>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('gestionStockage.html');
+    initGlobalSpeaker('Gestion du stock. Consultez et gérez vos produits.');
+
+    function renderProduits(filter = '') {
+      const list = getProduits().filter(p =>
+        p.nom.toLowerCase().includes(filter.toLowerCase())
+      );
+      const el = document.getElementById('liste-produits');
+      if (!list.length) {
+        el.innerHTML = '<div class="card"><p>Aucun produit trouvé.</p></div>';
+        return;
+      }
+      el.innerHTML = list.map(p => `
+        <div class="card">
+          <strong>${p.nom}</strong>
+          <p>Quantité : ${p.quantite} | Prix : ${formatMAD(p.prix)}</p>
+          <a href="produit-detail.html?produit=${encodeURIComponent(p.nom)}" class="btn">Voir</a>
+          <button onclick="supprimerProduit(${p.id})" class="btn btn-secondary" style="margin-left:8px">Supprimer</button>
+        </div>
+      `).join('');
+    }
+
+    function supprimerProduit(id) {
+      if (!confirm('Supprimer ce produit ?')) return;
+      saveProduits(getProduits().filter(p => p.id !== id));
+      renderProduits(document.getElementById('search-produits').value);
+      showToast('Produit supprimé');
+    }
+
+    document.getElementById('search-produits').addEventListener('input', e => {
+      renderProduits(e.target.value);
+    });
+
+    renderProduits();
+  </script>
+</body>
+</html>

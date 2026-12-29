@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achats - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Achats</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="page5.html" class="btn btn-secondary btn-back">← Retour au tableau de bord</a>
+    <div class="grid">
+      <a href="sous-page.html?module=achat&action=nouvel" class="grid-item">
+        <span class="icon">➕</span>Nouvel achat
+      </a>
+      <a href="sous-page.html?module=achat&action=liste" class="grid-item">
+        <span class="icon">📋</span>Liste des achats
+      </a>
+      <a href="categorie.html?module=achat" class="grid-item">
+        <span class="icon">📂</span>Par catégorie
+      </a>
+      <a href="nouvel-achat.html" class="grid-item">
+        <span class="icon">🛒</span>Achat rapide
+      </a>
+    </div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Module achats. Gérez vos achats de matières premières.');
+  </script>
+</body>
+</html>

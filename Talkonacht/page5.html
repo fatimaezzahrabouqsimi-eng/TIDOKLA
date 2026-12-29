@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Tableau de bord</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+
+    <div class="grid">
+      <a href="achat.html" class="grid-item"><span class="icon">🛒</span>Achats</a>
+      <a href="charge.html" class="grid-item"><span class="icon">💰</span>Charges</a>
+      <a href="production.html" class="grid-item"><span class="icon">🏭</span>Production</a>
+      <a href="vente.html" class="grid-item"><span class="icon">📈</span>Ventes</a>
+    </div>
+
+    <div class="section-title">
+      <h2>Statistiques</h2>
+      <a href="statistiques.html" class="link-voir-tout">Voir tout →</a>
+    </div>
+
+    <div class="grid">
+      <div class="card stat-card">
+        <div class="value" id="stat-produits">0</div>
+        <div class="label">Produits</div>
+      </div>
+      <div class="card stat-card">
+        <div class="value" id="stat-achats">0</div>
+        <div class="label">Achats (MAD)</div>
+      </div>
+      <div class="card stat-card">
+        <div class="value" id="stat-production">0</div>
+        <div class="label">Production</div>
+      </div>
+      <div class="card stat-card">
+        <div class="value" id="stat-ventes">0</div>
+        <div class="label">Ventes (MAD)</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Activité récente</h2>
+      <a href="statistiques.html" class="link-voir-tout">Voir tout →</a>
+    </div>
+    <div class="card" id="activite-recente"></div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Tableau de bord. Consultez vos achats, charges, production et ventes.');
+
+    const stats = getStats();
+    document.getElementById('stat-produits').textContent = stats.nbProduits;
+    document.getElementById('stat-achats').textContent = stats.totalAchats.toFixed(0);
+    document.getElementById('stat-production').textContent = stats.totalProduction;
+    document.getElementById('stat-ventes').textContent = stats.totalVentes.toFixed(0);
+
+    const activites = [
+      ...stats.achats.slice(-3).map(a => ({ type: 'Achat', label: a.produit, val: a.total })),
+      ...stats.ventes.slice(-3).map(v => ({ type: 'Vente', label: v.produit, val: v.montant }))
+    ].slice(-5);
+
+    const el = document.getElementById('activite-recente');
+    el.innerHTML = activites.length
+      ? activites.map(a => `
+          <div class="activity-item">
+            <span>${a.type} : ${a.label}</span>
+            <strong>${formatMAD(a.val)}</strong>
+          </div>`).join('')
+      : '<p>Aucune activité récente.</p>';
+  </script>
+</body>
+</html>

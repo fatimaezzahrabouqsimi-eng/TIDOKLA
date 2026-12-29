@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiques - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Statistiques</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="page5.html" class="btn btn-secondary btn-back">← Retour au tableau de bord</a>
+
+    <div class="grid">
+      <div class="card stat-card">
+        <div class="value" id="stat-produits">0</div>
+        <div class="label">Produits en stock</div>
+      </div>
+      <div class="card stat-card">
+        <div class="value" id="stat-achats">0</div>
+        <div class="label">Total achats</div>
+      </div>
+      <div class="card stat-card">
+        <div class="value" id="stat-charges">0</div>
+        <div class="label">Total charges</div>
+      </div>
+      <div class="card stat-card">
+        <div class="value" id="stat-production">0</div>
+        <div class="label">Production totale</div>
+      </div>
+      <div class="card stat-card">
+        <div class="value" id="stat-ventes">0</div>
+        <div class="label">Total ventes</div>
+      </div>
+      <div class="card stat-card">
+        <div class="value" id="stat-benefice">0</div>
+        <div class="label">Bénéfice estimé</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:20px">Détail des produits</h2>
+    <div id="detail-produits"></div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Statistiques de la coopérative.');
+
+    const stats = getStats();
+    document.getElementById('stat-produits').textContent = stats.nbProduits;
+    document.getElementById('stat-achats').textContent = stats.totalAchats.toFixed(0);
+    document.getElementById('stat-charges').textContent = stats.totalCharges.toFixed(0);
+    document.getElementById('stat-production').textContent = stats.totalProduction;
+    document.getElementById('stat-ventes').textContent = stats.totalVentes.toFixed(0);
+    document.getElementById('stat-benefice').textContent = stats.benefice.toFixed(0);
+
+    document.getElementById('detail-produits').innerHTML = stats.produits.length
+      ? stats.produits.map(p => `
+          <div class="card activity-item">
+            <span>${p.nom} (${p.quantite} u.)</span>
+            <strong>${formatMAD(p.prix)}</strong>
+          </div>`).join('')
+      : '<div class="card"><p>Aucun produit.</p></div>';
+  </script>
+</body>
+</html>

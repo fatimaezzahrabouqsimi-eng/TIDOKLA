@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Langue - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Choisir la langue</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="#" class="lang-option selected" data-lang="shi" onclick="selectLang(event,'shi')">
+      ⵜⴰⵛⵍⵃⵉⵜ (Tachelhit)
+    </a>
+    <a href="#" class="lang-option" data-lang="fr" onclick="selectLang(event,'fr')">
+      🇫🇷 Français
+    </a>
+    <a href="#" class="lang-option" data-lang="ar" onclick="selectLang(event,'ar')">
+      🇲🇦 العربية
+    </a>
+    <a href="accueil.html" class="btn btn-block" style="margin-top:24px">Continuer</a>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('');
+    initGlobalSpeaker('Choisissez votre langue.');
+
+    const saved = localStorage.getItem('tidokla_langue') || 'shi';
+    document.querySelectorAll('.lang-option').forEach(el => {
+      el.classList.toggle('selected', el.dataset.lang === saved);
+    });
+
+    function selectLang(e, lang) {
+      e.preventDefault();
+      localStorage.setItem('tidokla_langue', lang);
+      document.querySelectorAll('.lang-option').forEach(el => {
+        el.classList.toggle('selected', el.dataset.lang === lang);
+      });
+      showToast('Langue enregistrée');
+    }
+  </script>
+</body>
+</html>

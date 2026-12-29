@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Production - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Production</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="page5.html" class="btn btn-secondary btn-back">← Retour au tableau de bord</a>
+    <div class="grid">
+      <a href="production-mois.html" class="grid-item">
+        <span class="icon">📅</span>Production du mois
+      </a>
+      <a href="production-mois.html?produit=Huile%20d'Argan" class="grid-item">
+        <span class="icon">🫒</span>Huile d'Argan
+      </a>
+      <a href="sous-page.html?module=production&action=liste" class="grid-item">
+        <span class="icon">📋</span>Historique
+      </a>
+      <a href="prix-vente.html" class="grid-item">
+        <span class="icon">💲</span>Prix de vente
+      </a>
+    </div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Module production. Suivez votre production mensuelle.');
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catégories - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Catégories</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="achat.html" class="btn btn-secondary btn-back">← Retour</a>
+    <div class="grid">
+      <a href="produit.html?categorie=matieres" class="grid-item">
+        <span class="icon">🌿</span>Matières premières
+      </a>
+      <a href="produit.html?categorie=transformes" class="grid-item">
+        <span class="icon">🫒</span>Produits transformés
+      </a>
+      <a href="produit.html?categorie=emballage" class="grid-item">
+        <span class="icon">📦</span>Emballage
+      </a>
+      <a href="produit.html?categorie=autre" class="grid-item">
+        <span class="icon">📂</span>Autres
+      </a>
+    </div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Choisissez une catégorie de produits.');
+  </script>
+</body>
+</html>

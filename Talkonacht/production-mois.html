@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Production du mois - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Production du mois</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="production.html" class="btn btn-secondary btn-back">← Retour à la production</a>
+    <form id="form-production">
+      <label>Produit</label>
+      <input type="text" id="produit" required placeholder="Nom du produit">
+      <label>Quantité produite</label>
+      <input type="number" id="quantite" min="1" required placeholder="0">
+      <label>Coût unitaire (MAD)</label>
+      <input type="number" id="cout" min="0" step="0.01" required placeholder="0.00">
+      <div class="card">
+        <strong>Coût total : <span id="total">0.00 MAD</span></strong>
+      </div>
+      <button type="submit" class="btn btn-block">Enregistrer la production</button>
+    </form>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Enregistrez la production mensuelle.');
+
+    const produitParam = getQueryParam('produit');
+    if (produitParam) {
+      document.getElementById('produit').value = decodeURIComponent(produitParam);
+    }
+
+    function updateTotal() {
+      const q = Number(document.getElementById('quantite').value) || 0;
+      const c = Number(document.getElementById('cout').value) || 0;
+      document.getElementById('total').textContent = formatMAD(q * c);
+    }
+    ['quantite', 'cout'].forEach(id =>
+      document.getElementById(id).addEventListener('input', updateTotal)
+    );
+
+    document.getElementById('form-production').addEventListener('submit', e => {
+      e.preventDefault();
+      const q = Number(document.getElementById('quantite').value);
+      const c = Number(document.getElementById('cout').value);
+      const prod = {
+        id: Date.now(),
+        produit: document.getElementById('produit').value.trim(),
+        quantite: q,
+        cout: c,
+        total: q * c,
+        date: new Date().toISOString()
+      };
+      const list = getProduction();
+      list.push(prod);
+      saveProduction(list);
+      setPendingToast('Production enregistrée');
+      window.location.href = 'production.html';
+    });
+  </script>
+</body>
+</html>

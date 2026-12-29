@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail produit - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1 id="titre-produit">Produit</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="produit.html" class="btn btn-secondary btn-back">← Retour</a>
+    <div id="detail-produit" class="card"></div>
+    <a id="btn-achat" href="#" class="btn btn-block">🛒 Nouvel achat</a>
+    <a id="btn-production" href="#" class="btn btn-secondary btn-block">🏭 Production</a>
+    <a id="btn-vente" href="#" class="btn btn-secondary btn-block">💲 Prix de vente</a>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('gestionStockage.html');
+
+    const nom = decodeURIComponent(getQueryParam('produit') || '');
+    document.getElementById('titre-produit').textContent = nom;
+    initGlobalSpeaker(`Détail du produit ${nom}`);
+
+    const produit = getProduits().find(p => p.nom === nom);
+    document.getElementById('detail-produit').innerHTML = produit
+      ? `<p><strong>En stock :</strong> ${produit.quantite} unités</p>
+         <p><strong>Prix unitaire :</strong> ${formatMAD(produit.prix)}</p>`
+      : `<p>Ce produit n'est pas encore en stock.</p>
+         <a href="ajouter-produit.html" class="btn">Ajouter au stock</a>`;
+
+    const enc = encodeURIComponent(nom);
+    document.getElementById('btn-achat').href = `nouvel-achat.html?produit=${enc}`;
+    document.getElementById('btn-production').href = `production-mois.html?produit=${enc}`;
+    document.getElementById('btn-vente').href = `prix-vente.html?produit=${enc}`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sous-fonctionnalité - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1 id="page-title">Sous-fonctionnalité</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="#" id="btn-retour" class="btn btn-secondary btn-back">← Retour</a>
+    <div id="content"></div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+
+    const module = getQueryParam('module') || 'achat';
+    const action = getQueryParam('action') || 'liste';
+
+    const pages = {
+      achat: 'achat.html',
+      charge: 'charge.html',
+      production: 'production.html',
+      vente: 'vente.html'
+    };
+    document.getElementById('btn-retour').href = pages[module] || 'page5.html';
+
+    const sousFonctions = {
+      'achat-nouvel': { title: 'Nouvel achat', link: 'nouvel-achat.html', icon: '➕' },
+      'achat-liste': { title: 'Liste des achats', link: null, icon: '📋' },
+      'charge-total': { title: 'Total charges', link: 'statistiques.html', icon: '💰' },
+      'production-liste': { title: 'Historique production', link: null, icon: '📋' },
+      'vente-nouvelle': { title: 'Nouvelle vente', link: 'prix-vente.html', icon: '➕' },
+      'vente-liste': { title: 'Liste des ventes', link: null, icon: '📋' }
+    };
+
+    const key = `${module}-${action}`;
+    const sf = sousFonctions[key] || { title: 'Fonctionnalité', link: null, icon: '📄' };
+    document.getElementById('page-title').textContent = sf.title;
+    initGlobalSpeaker(sf.title);
+
+    let html = `<div class="card"><span style="font-size:2rem">${sf.icon}</span><h2>${sf.title}</h2>`;
+
+    if (sf.link) {
+      html += `<a href="${sf.link}" class="btn btn-block">Accéder</a>`;
+    }
+
+    if (action === 'liste') {
+      let items = [];
+      if (module === 'achat') items = getAchats();
+      if (module === 'production') items = getProduction();
+      if (module === 'vente') items = getVentes();
+
+      html += items.length
+        ? items.map(i => `
+            <div class="activity-item">
+              <span>${i.produit || i.libelle || '-'}</span>
+              <strong>${formatMAD(i.total || i.montant || 0)}</strong>
+            </div>`).join('')
+        : '<p>Aucune donnée enregistrée.</p>';
+    }
+
+    if (action === 'total') {
+      const stats = getStats();
+      html += `<p>Charges fixes + variables : <strong>${formatMAD(stats.totalCharges)}</strong></p>`;
+    }
+
+    html += '</div>';
+    document.getElementById('content').innerHTML = html;
+  </script>
+</body>
+</html>

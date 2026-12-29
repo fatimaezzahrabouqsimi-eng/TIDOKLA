@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produits - Tidokla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1 id="titre-categorie">Produits</h1>
+      <button id="btn-speak-global" class="btn-speak">🔊</button>
+    </header>
+    <a href="categorie.html" class="btn btn-secondary btn-back">← Retour aux catégories</a>
+    <div id="liste-produits"></div>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    renderBottomNav('page5.html');
+    initGlobalSpeaker('Sélectionnez un produit.');
+
+    const categories = {
+      matieres: { titre: 'Matières premières', produits: ['Amandes', 'Argan', 'Cire d\'abeille'] },
+      transformes: { titre: 'Produits transformés', produits: ["Huile d'Argan", 'Miel', 'Beurre de karité'] },
+      emballage: { titre: 'Emballage', produits: ['Bouteilles', 'Étiquettes', 'Cartons'] },
+      autre: { titre: 'Autres', produits: ['Outils', 'Consommables'] }
+    };
+
+    const cat = getQueryParam('categorie') || 'matieres';
+    const data = categories[cat] || categories.matieres;
+    document.getElementById('titre-categorie').textContent = data.titre;
+
+    document.getElementById('liste-produits').innerHTML = data.produits.map(nom => `
+      <div class="card" style="cursor:pointer" onclick="selectProduit('${nom.replace(/'/g, "\\'")}')">
+        <strong>${nom}</strong>
+        <p style="color:#666;font-size:0.85rem">Cliquer pour voir le détail →</p>
+      </div>
+    `).join('');
+
+    function selectProduit(nom) {
+      window.location.href = `produit-detail.html?produit=${encodeURIComponent(nom)}`;
+    }
+  </script>
+</body>
+</html>
